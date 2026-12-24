@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<main class="wrap"><article>
+<h1>{{ page.title | escape }}</h1>
+<p class="meta ui" style="margin-top:12px">{% if page.about and page.about != '' %}{{ page.about | escape }} · {% endif %}{{ page.date | date: "%-d %B %Y" }}</p>
+<div class="body">{{ content }}</div>
+<div class="row"><a class="btn" href="{{ '/' | append: page.section | append: '/' | relative_url }}">Back to {{ page.section }}</a></div>
+</article></main>
