@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Literata:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main">
+<a href="{{ '/' | relative_url }}"{% if page.section == 'home' %} aria-current="page"{% endif %}>{{ site.title }}</a>
+<a href="{{ '/about/' | relative_url }}"{% if page.section == 'about' %} aria-current="page"{% endif %}>About</a>
+<a href="{{ '/science/' | relative_url }}"{% if page.section == 'science' %} aria-current="page"{% endif %}>Science</a>
+<details id="writing"{% if page.section == 'stories' %} class="on"{% endif %}><summary>Writing</summary><div><a href="{{ site.poetry }}">Poetry</a><a href="{{ '/stories/' | relative_url }}"{% if page.section == 'stories' %} aria-current="page"{% endif %}>Stories</a></div></details>
+<a href="{{ '/blog/' | relative_url }}"{% if page.section == 'blog' %} aria-current="page"{% endif %}>Blog</a>
+</nav></header>
+{{ content }}
+<footer><div class="wrap ui">{{ site.title }}</div></footer>
+<script>
+const w=document.getElementById('writing');
+addEventListener('click',e=>{if(!w.contains(e.target))w.open=false});
+addEventListener('keydown',e=>{if(e.key==='Escape')w.open=false});
+</script>
+</body>
+</html>
