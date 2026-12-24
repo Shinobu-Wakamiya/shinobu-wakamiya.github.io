@@ -1,0 +1,1 @@
+<a class="item" href="{{ include.p.url | relative_url }}"><h3>{{ include.p.title | escape }}</h3><p class="ui">{% if include.p.about and include.p.about != '' %}{{ include.p.about | escape }} · {% endif %}{{ include.p.date | date: "%-d %B %Y" }}</p><p>{{ include.p.content | strip_html | strip_newlines | truncate: 150 }}</p></a>
