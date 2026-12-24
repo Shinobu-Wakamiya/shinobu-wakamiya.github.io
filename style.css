@@ -1,0 +1,79 @@
+/* CHANGE COLOURS AND FONTS HERE.
+   For a new font, also change the Google Fonts link in _layouts/default.html. */
+:root {
+  color-scheme: light dark;
+  --title-font: Gabarito, "Trebuchet MS", sans-serif;
+  --text-font: Literata, Georgia, serif;
+  --bg: #f7f4d5; /* page background */
+  --ink: #0a3323; /* text */
+  --soft: #4c6035; /* quiet text, such as dates */
+  --field: #0a3323; /* the big colour at the top and bottom */
+  --onfield: #f7f4d5; /* text on the big colour */
+  --cell: #839958; /* the swimming cells */
+  --trail: #d3968c; /* their trails, and the menu underline */
+  --hot: #105666; /* accent: quotes, links you point at */
+  --on: #f7f4d5; /* text on accent */
+  --line: #cbd0a0; /* thin lines */
+}
+/* The same colours for visitors who use dark mode */
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0a3323; /* page background */
+  --ink: #f7f4d5; /* text */
+  --soft: #b9c795; /* quiet text, such as dates */
+  --field: #105666; /* the big colour at the top and bottom */
+  --onfield: #f7f4d5; /* text on the big colour */
+  --cell: #839958; /* the swimming cells */
+  --trail: #d3968c; /* their trails, and the menu underline */
+  --hot: #d3968c; /* accent: quotes, links you point at */
+  --on: #0a3323; /* text on accent */
+  --line: #2f5d47; /* thin lines */
+} }
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--text-font);overflow-x:clip}
+h1,h2,h3,nav,button,label,.ui{font-family:var(--title-font)}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0;font-weight:700;overflow-wrap:anywhere}
+h2{font-size:28px;line-height:1.15;margin:0}h3{font-size:21px;line-height:1.25;margin:0;overflow-wrap:anywhere}
+p{margin:0}a{color:inherit}.soft{color:var(--soft)}.ui{font-size:15px}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+button,.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:22px;background:none;color:var(--ink);font-size:16px;font-weight:500;text-decoration:none;cursor:pointer}
+.main{background:var(--hot);border-color:var(--hot);color:var(--on)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--field);color:var(--onfield)}
+header :focus-visible{outline-color:var(--trail)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding-block:10px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
+nav>a:first-child{font-weight:700;font-size:20px;margin-right:auto}
+nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-color:var(--trail)}
+nav details{position:relative}
+nav summary{display:flex;align-items:center;gap:7px;min-height:44px;font-weight:500;cursor:pointer;list-style:none}
+nav summary::-webkit-details-marker{display:none}
+nav summary::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+nav details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+nav details.on summary{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-color:var(--trail)}
+nav details div{position:absolute;z-index:5;top:100%;left:-16px;min-width:150px;padding:6px 0;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:14px}
+nav details div a,nav details div a:first-child{display:flex;padding:0 16px;margin:0;font-size:17px;font-weight:500}
+nav details div a:hover{color:var(--hot)}
+#hero{background:var(--field);color:var(--onfield);overflow:hidden}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
+#hero p{font-size:20px;margin-top:14px;max-width:24ch}
+#hero svg{display:block;width:calc(100% + 5vw);height:clamp(260px,46vw,480px)}
+.spin{animation:spin var(--d) linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:560px){#hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:20px}#hero svg{height:250px}}
+main{padding-block:clamp(32px,5vw,60px);min-height:50vh}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:40px}
+.cols h2 a{text-decoration:none}
+.item{display:block;padding-block:18px;border-top:2px solid var(--line);text-decoration:none}
+.item:hover h3{color:var(--hot)}.item p{margin-top:6px}
+.item h3+.ui,.meta{color:var(--soft);font-size:15px}
+.empty{padding-block:18px;border-top:2px solid var(--line);color:var(--soft)}
+article{max-width:66ch;margin:auto}article .body{margin-top:28px}
+.body>*{margin:0 0 1.1em;overflow-wrap:anywhere}.body h2,.body h3{margin-top:1.5em}
+.body blockquote{font-size:1.15em;font-style:italic;color:var(--hot);padding-left:1.2em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+footer{background:var(--field);padding-block:26px;color:var(--onfield)}
+article img{max-width:100%;height:auto}

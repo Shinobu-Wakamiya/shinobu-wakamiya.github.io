@@ -1,0 +1,16 @@
+title: Riya Verma
+description: Science, poetry, stories and a blog.
+poetry: https://revelacion08.wordpress.com/
+future: true
+exclude: [README.md]
+collections:
+  science: {output: true, permalink: /science/:name/}
+  stories: {output: true, permalink: /stories/:name/}
+  blog: {output: true, permalink: /blog/:name/}
+defaults:
+  - scope: {path: "", type: science}
+    values: {layout: post, section: science}
+  - scope: {path: "", type: stories}
+    values: {layout: post, section: stories}
+  - scope: {path: "", type: blog}
+    values: {layout: post, section: blog}

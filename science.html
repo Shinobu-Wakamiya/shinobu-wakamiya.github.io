@@ -1,0 +1,10 @@
+---
+layout: default
+title: Science
+section: science
+permalink: /science/
+---
+<main class="wrap"><div class="head"><h1>Science</h1></div>
+{% assign list = site.science | sort: 'date' | reverse %}
+{% for p in list %}{% include item.html p=p %}{% else %}<p class="empty">No science posts yet.</p>{% endfor %}
+</main>

@@ -1,0 +1,32 @@
+---
+layout: default
+section: home
+---
+<section id="hero"><div class="wrap">
+<div><h1>{{ site.title }}</h1><p>{{ site.description }}</p></div>
+<svg viewBox="0 0 720 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Rod-shaped cells swimming in circles, each leaving a trail">
+<defs><linearGradient id="t" x1="1" x2="0"><stop stop-color="var(--trail)" stop-opacity=".75"/><stop offset="1" stop-color="var(--trail)" stop-opacity="0"/></linearGradient>
+<g id="c"><path d="M100 0A100 100 0 0 0-100 0" fill="none" stroke="url(#t)" stroke-width="7"/><rect x="88" y="-8" width="24" height="66" rx="12" fill="var(--cell)" transform="rotate(8 100 0)"/><rect x="94" y="4" width="5" height="36" rx="2.500" fill="var(--onfield)" opacity=".7" transform="rotate(8 100 0)"/></g></defs>
+<g transform="translate(250 235) scale(1.450) rotate(-40)"><g class="spin" style="--d:34s"><use href="#c"/></g></g>
+<g transform="translate(530 140) scale(.95) rotate(70)"><g class="spin" style="--d:25s"><use href="#c"/></g></g>
+<g transform="translate(560 370) scale(1.150) rotate(190)"><g class="spin" style="--d:29s"><use href="#c"/></g></g>
+<g transform="translate(90 90) scale(.6) rotate(120)"><g class="spin" style="--d:19s"><use href="#c"/></g></g>
+<g transform="translate(265 230) scale(.6) rotate(250)"><g class="spin" style="--d:17s"><use href="#c"/></g></g>
+<g transform="translate(90 410) scale(.7) rotate(20)"><g class="spin" style="--d:21s"><use href="#c"/></g></g>
+<g transform="translate(395 440) scale(.42) rotate(300)"><g class="spin" style="--d:14s"><use href="#c"/></g></g>
+<g transform="translate(680 240) scale(.45) rotate(150)"><g class="spin" style="--d:15s"><use href="#c"/></g></g>
+</svg>
+</div></section>
+<main class="wrap"><div class="cols">
+<section><h2 style="margin-bottom:16px"><a href="{{ '/science/' | relative_url }}">Science</a></h2>
+{% assign list = site.science | sort: 'date' | reverse %}
+{% for p in list limit:3 %}{% include item.html p=p %}{% else %}<p class="empty">No science posts yet.</p>{% endfor %}</section>
+<section><h2 style="margin-bottom:16px">Writing</h2>
+<a class="item" href="{{ site.poetry }}"><h3>Poetry</h3><p>Read the poems on their own site.</p></a>
+<a class="item" href="{{ '/stories/' | relative_url }}"><h3>Stories</h3></a>
+{% assign list = site.stories | sort: 'date' | reverse %}
+{% for p in list limit:3 %}{% include item.html p=p %}{% else %}<p class="empty">No stories yet.</p>{% endfor %}</section>
+<section><h2 style="margin-bottom:16px"><a href="{{ '/blog/' | relative_url }}">Blog</a></h2>
+{% assign list = site.blog | sort: 'date' | reverse %}
+{% for p in list limit:3 %}{% include item.html p=p %}{% else %}<p class="empty">No blog posts yet.</p>{% endfor %}</section>
+</div></main>
